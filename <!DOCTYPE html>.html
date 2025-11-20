@@ -1,0 +1,213 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>豬婷專用</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://cdn.jsdelivr.net/npm/font-awesome@4.7.0/css/font-awesome.min.css" rel="stylesheet">
+    
+    <!-- Tailwind配置 -->
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        primary: '#3B82F6',
+                        secondary: '#10B981',
+                        dark: '#1E293B',
+                        light: '#F8FAFC'
+                    },
+                    fontFamily: {
+                        inter: ['Inter', 'system-ui', 'sans-serif'],
+                    },
+                }
+            }
+        }
+    </script>
+    
+    <style type="text/tailwindcss">
+        @layer utilities {
+            .content-auto {
+                content-visibility: auto;
+            }
+            .text-shadow {
+                text-shadow: 0 2px 4px rgba(0,0,0,0.1);
+            }
+            .transition-custom {
+                transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+            }
+            .card-shadow {
+                box-shadow: 0 10px 25px -5px rgba(0, 0, 0, 0.05), 0 8px 10px -6px rgba(0, 0, 0, 0.02);
+            }
+        }
+    </style>
+</head>
+<body class="bg-gradient-to-br from-light to-gray-100 min-h-screen font-inter text-dark">
+    <!-- 顶部导航 -->
+    <header class="bg-white/80 backdrop-blur-sm sticky top-0 z-50 border-b border-gray-200">
+        <div class="container mx-auto px-4 py-4 flex justify-between items-center">
+            <h1 class="text-2xl font-bold text-primary flex items-center">
+                <i class="fa fa-files-o mr-2"></i>
+                <span>文本工具</span>
+            </h1>
+            <div class="text-gray-500 text-sm">
+                <i class="fa fa-lightbulb-o mr-1"></i>
+                <span>编辑文本后一键复制</span>
+            </div>
+        </div>
+    </header>
+
+    <!-- 主要内容区 -->
+    <main class="container mx-auto px-4 py-8 max-w-4xl">
+        <!-- 标题区域 -->
+        <div class="text-center mb-8">
+            <h2 class="text-[clamp(1.8rem,4vw,2.5rem)] font-bold text-dark text-shadow mb-2">豬婷專用</h2>
+            <p class="text-gray-600 max-w-2xl mx-auto">在此编辑你的文本内容，完成后点击复制按钮即可一键复制全部内容</p>
+        </div>
+        
+        <!-- 文本编辑卡片 -->
+        <div class="bg-white rounded-xl card-shadow p-6 mb-6 transition-custom hover:shadow-lg">
+            <div class="flex justify-between items-center mb-4">
+                <label for="textContent" class="font-medium text-gray-700">
+                    <i class="fa fa-pencil-square-o mr-2"></i>编辑文本
+                </label>
+                <span id="charCount" class="text-sm text-gray-500">0 字符</span>
+            </div>
+            
+            <textarea 
+                id="textContent" 
+                class="w-full h-64 p-4 border border-gray-200 rounded-lg focus:ring-2 focus:ring-primary/30 focus:border-primary outline-none transition-custom resize-none"
+                placeholder="在这里输入或粘贴你的文本内容..."></textarea>
+                
+            <div class="flex justify-between mt-4">
+                <button 
+                    id="clearBtn" 
+                    class="px-4 py-2 text-gray-600 border border-gray-200 rounded-lg hover:bg-gray-50 transition-custom flex items-center">
+                    <i class="fa fa-trash-o mr-2"></i>清空
+                </button>
+                
+                <button 
+                    id="copyBtn" 
+                    class="px-6 py-2 bg-primary text-white rounded-lg hover:bg-primary/90 transition-custom flex items-center group">
+                    <i class="fa fa-copy mr-2 group-hover:scale-110 transition-transform"></i>复制全部内容
+                </button>
+            </div>
+        </div>
+        
+        <!-- 特性介绍 -->
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-4 mt-8">
+            <div class="bg-white/80 backdrop-blur-sm rounded-lg p-4 border border-gray-100">
+                <div class="text-primary text-xl mb-2"><i class="fa fa-check-circle"></i></div>
+                <h3 class="font-semibold mb-1">简单易用</h3>
+                <p class="text-sm text-gray-600">直观的界面设计，无需学习成本</p>
+            </div>
+            
+            <div class="bg-white/80 backdrop-blur-sm rounded-lg p-4 border border-gray-100">
+                <div class="text-primary text-xl mb-2"><i class="fa fa-bolt"></i></div>
+                <h3 class="font-semibold mb-1">一键复制</h3>
+                <p class="text-sm text-gray-600">点击按钮即可复制全部内容到剪贴板</p>
+            </div>
+            
+            <div class="bg-white/80 backdrop-blur-sm rounded-lg p-4 border border-gray-100">
+                <div class="text-primary text-xl mb-2"><i class="fa fa-shield"></i></div>
+                <h3 class="font-semibold mb-1">隐私保护</h3>
+                <p class="text-sm text-gray-600">所有内容仅保存在你的浏览器中</p>
+            </div>
+        </div>
+    </main>
+
+    <!-- 页脚 -->
+    <footer class="mt-16 py-6 border-t border-gray-200">
+        <div class="container mx-auto px-4 text-center text-gray-500 text-sm">
+            <p>© 2025 文本工具 | 简单高效的文本编辑与复制解决方案</p>
+        </div>
+    </footer>
+
+    <!-- 复制成功提示 -->
+    <div id="toast" class="fixed bottom-6 right-6 bg-secondary text-white px-6 py-3 rounded-lg shadow-lg transform translate-y-20 opacity-0 transition-all duration-300 flex items-center z-50">
+        <i class="fa fa-check-circle mr-2"></i>
+        <span>复制成功！内容已保存到剪贴板</span>
+    </div>
+
+    <script>
+        // 获取DOM元素
+        const textContent = document.getElementById('textContent');
+        const copyBtn = document.getElementById('copyBtn');
+        const clearBtn = document.getElementById('clearBtn');
+        const charCount = document.getElementById('charCount');
+        const toast = document.getElementById('toast');
+        
+        // 更新字符计数
+        textContent.addEventListener('input', () => {
+            const length = textContent.value.length;
+            charCount.textContent = `${length} 字符`;
+            
+            // 添加打字动画效果
+            textContent.classList.add('ring-1', 'ring-primary/20');
+            setTimeout(() => {
+                textContent.classList.remove('ring-1', 'ring-primary/20');
+            }, 200);
+        });
+        
+        // 清空文本
+        clearBtn.addEventListener('click', () => {
+            if (textContent.value.length > 0) {
+                textContent.value = '';
+                charCount.textContent = '0 字符';
+                
+                // 添加清空动画
+                textContent.classList.add('ring-1', 'ring-red-200');
+                setTimeout(() => {
+                    textContent.classList.remove('ring-1', 'ring-red-200');
+                }, 300);
+            }
+        });
+        
+        // 复制文本
+        copyBtn.addEventListener('click', async () => {
+            if (textContent.value.length === 0) {
+                // 空内容时的反馈
+                textContent.classList.add('ring-2', 'ring-red-300');
+                setTimeout(() => {
+                    textContent.classList.remove('ring-2', 'ring-red-300');
+                }, 500);
+                return;
+            }
+            
+            try {
+                // 复制到剪贴板
+                await navigator.clipboard.writeText(textContent.value);
+                
+                // 显示成功提示
+                toast.classList.remove('translate-y-20', 'opacity-0');
+                toast.classList.add('translate-y-0', 'opacity-100');
+                
+                // 添加按钮动画
+                copyBtn.classList.add('bg-secondary');
+                copyBtn.innerHTML = '<i class="fa fa-check mr-2"></i>已复制！';
+                
+                // 3秒后隐藏提示
+                setTimeout(() => {
+                    toast.classList.add('translate-y-20', 'opacity-0');
+                    toast.classList.remove('translate-y-0', 'opacity-100');
+                    
+                    // 恢复按钮状态
+                    copyBtn.classList.remove('bg-secondary');
+                    copyBtn.innerHTML = '<i class="fa fa-copy mr-2"></i>复制全部内容';
+                }, 3000);
+                
+            } catch (err) {
+                console.error('复制失败:', err);
+                alert('复制失败，请手动复制文本');
+            }
+        });
+        
+        // 页面加载动画
+        window.addEventListener('load', () => {
+            document.body.classList.add('opacity-100');
+            document.body.classList.remove('opacity-0');
+        });
+    </script>
+</body>
+</html>
